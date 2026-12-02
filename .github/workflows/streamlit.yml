@@ -1,0 +1,37 @@
+name: Validate Streamlit dashboard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dashboard/**"
+      - "requirements.txt"
+      - ".github/workflows/streamlit.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "dashboard/**"
+      - "requirements.txt"
+      - ".github/workflows/streamlit.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dashboard dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Check dashboard Python files compile
+        run: >-
+          python -m py_compile
+          dashboard/dashboard_app.py
+          dashboard/single_response_encoder.py
+          dashboard/salary_skill_recommender.py
